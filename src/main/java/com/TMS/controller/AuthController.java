@@ -1,0 +1,31 @@
+package com.TMS.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.TMS.dto.AuthResponse;
+import com.TMS.dto.LoginRequest;
+import com.TMS.dto.RegisterRequest;
+import com.TMS.service.AuthService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    @Autowired
+    private AuthService authService;
+
+    @PostMapping("/register")
+    public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
+
+        System.out.println("REGISTER API HIT");
+
+        return authService.register(request);
+    }
+    @PostMapping("/login")
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
+}
