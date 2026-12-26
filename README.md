@@ -1,3 +1,5 @@
+> Originally built by [Vijayendra Kumar Dasari](https://github.com/mikey3110). Copied here with the author's permission.
+
 # Task Management System — REST API
 
 A secure REST API for managing tasks, built with Spring Boot. Users register and log in to get a JWT, then use that token to create, list, update and delete tasks.
